@@ -1,0 +1,20 @@
+name: Hello World Workflow
+
+on:
+  workflow_dispatch:
+    inputs:
+      greeting:
+        description: 'The greeting message'
+        required: false
+        default: 'Hello World!'
+        type: string
+
+jobs:
+  greet_user:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Print greeting
+        run: echo "${{ github.event.inputs.greeting }}"
